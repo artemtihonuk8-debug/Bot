@@ -1,13 +1,27 @@
 const http = require('http');
+const https = require('https');
 const mineflayer = require('mineflayer');
 
+// Міні-сервер, який тримає порт відкритим для Render
 const port = process.env.PORT || 3000;
 http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Bot is running!\n');
+  res.end('Bot is alive!\n');
 }).listen(port, () => {
-  console.log(`Веб-сервер працює на порту ${port}`);
+  console.log(Веб-сервер працює на порту ${port});
 });
+
+// Додатковий захист: бот сам пінгує себе кожні 10 хвилин, якщо вказано RENDER_EXTERNAL_URL
+setInterval(() => {
+  const url = process.env.RENDER_EXTERNAL_URL;
+  if (url) {
+    https.get(url, (res) => {
+      console.log(Самопінг виконано, статус: ${res.statusCode});
+    }).on('error', (err) => {
+      console.log('Помилка самопінгу:', err.message);
+    });
+  }
+}, 10 * 60 * 1000);
 
 function createBot() {
   const bot = mineflayer.createBot({
@@ -37,4 +51,3 @@ function createBot() {
 }
 
 createBot();
-  
